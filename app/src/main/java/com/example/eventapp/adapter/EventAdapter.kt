@@ -8,33 +8,26 @@ import com.example.eventapp.model.Event
 
 class EventAdapter(
     private val events: List<Event>,
-    private val onClick: (Event) -> Unit
+    private val onItemClick: (Event) -> Unit,
+    private val onDeleteClick: (Event) -> Unit
 ) : RecyclerView.Adapter<EventAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemEventBinding) :
-        RecyclerView.ViewHolder(binding.root) {
-
-        fun bind(data: Event, onClick: (Event) -> Unit) {
-            binding.tvName.text = data.name
-            binding.tvDate.text = "${data.date}  ${data.time}"
-
-            binding.root.setOnClickListener {
-                onClick(data)
-            }
-        }
-    }
+        RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemEventBinding.inflate(
-            LayoutInflater.from(parent.context),
-            parent,
-            false
+        return ViewHolder(
+            ItemEventBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         )
-        return ViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(events[position], onClick)
+        val e = events[position]
+        holder.binding.tvName.text = e.title
+        holder.binding.tvDate.text = "${e.date}  ${e.time}"
+
+        holder.binding.root.setOnClickListener { onItemClick(e) }
+        holder.binding.btnDelete.setOnClickListener { onDeleteClick(e) }
     }
 
     override fun getItemCount() = events.size

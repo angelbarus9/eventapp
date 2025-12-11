@@ -1,35 +1,20 @@
 package com.example.eventapp.api
 
 import com.example.eventapp.model.Event
+import com.example.eventapp.model.EventResponse
 import retrofit2.Call
 import retrofit2.http.*
 
 interface ApiService {
 
     @GET("events")
-    fun getEvents(): Call<List<Event>>
+    fun getEvents(): Call<EventResponse>   // <-- ganti dari Call<List<Event>>
 
-    @GET("events/{id}")
-    fun getEventById(@Path("id") id: Int): Call<Event>
-
-    @FormUrlEncoded
     @POST("events")
-    fun createEvent(
-        @Field("name") name: String,
-        @Field("date") date: String,
-        @Field("time") time: String,
-        @Field("location") location: String
-    ): Call<Event>
+    fun addEvent(@Body event: Event): Call<Event>
 
-    @FormUrlEncoded
     @PUT("events/{id}")
-    fun updateEvent(
-        @Path("id") id: Int,
-        @Field("name") name: String,
-        @Field("date") date: String,
-        @Field("time") time: String,
-        @Field("location") location: String
-    ): Call<Event>
+    fun updateEvent(@Path("id") id: Int, @Body event: Event): Call<Event>
 
     @DELETE("events/{id}")
     fun deleteEvent(@Path("id") id: Int): Call<Void>

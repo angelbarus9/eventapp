@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Nama -->
+        <EditText
+            android:id="@+id/inputNama"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nama event"
+            android:padding="12dp" />
+
+        <!-- Tanggal -->
+        <EditText
+            android:id="@+id/inputTanggal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tanggal"
+            android:padding="12dp"
+            android:layout_marginTop="12dp" />
+
+        <!-- Waktu -->
+        <EditText
+            android:id="@+id/inputWaktu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Waktu"
+            android:padding="12dp"
+            android:layout_marginTop="12dp" />
+
+        <!-- Lokasi -->
+        <EditText
+            android:id="@+id/inputLokasi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Lokasi"
+            android:padding="12dp"
+            android:layout_marginTop="12dp" />
+
+        <!-- Tombol Update -->
+        <Button
+            android:id="@+id/btnUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Update Event"
+            android:layout_marginTop="20dp" />
+
+        <!-- Tombol Delete -->
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Delete Event"
+            android:layout_marginTop="12dp"
+            android:background="#D9534F"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+</ScrollView>

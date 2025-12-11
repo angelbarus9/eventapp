@@ -1,4 +1,4 @@
-package com.example.eventapp
+package com.example.eventapp.ui.main
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,7 +9,7 @@ import com.example.eventapp.adapter.EventAdapter
 import com.example.eventapp.api.ApiClient
 import com.example.eventapp.databinding.ActivityMainBinding
 import com.example.eventapp.model.Event
-import com.example.eventapp.ui.theme.detail.AddEditActivity
+import com.example.eventapp.model.EventResponse
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -17,8 +17,8 @@ import retrofit2.Response
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
-    private lateinit var eventAdapter: EventAdapter
-    private var eventList = mutableListOf<Event>()
+    private lateinit var adapter: EventAdapter
+    private var list = mutableListOf<Event>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,36 +40,44 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupRecycler() {
-        eventAdapter = EventAdapter(
-            events = eventList,
-            onClick = { event ->
+        adapter = EventAdapter(
+            list,
+            onItemClick = { event ->
                 val intent = Intent(this, AddEditActivity::class.java)
-                intent.putExtra("EVENT_ID", event.id)
-                intent.putExtra("EVENT_NAME", event.name)
-                intent.putExtra("EVENT_DATE", event.date)
-                intent.putExtra("EVENT_TIME", event.time)
+                intent.putExtra("ID", event.id)
+                intent.putExtra("TITLE", event.title)
+                intent.putExtra("DATE", event.date)
+                intent.putExtra("TIME", event.time)
+                intent.putExtra("LOCATION", event.location)
+                intent.putExtra("DESCRIPTION", event.description)
+                intent.putExtra("CAPACITY", event.capacity)
+                intent.putExtra("STATUS", event.status)
                 startActivity(intent)
+            },
+            onDeleteClick = { event ->
+                deleteEvent(event.id)
             }
         )
 
-        binding.recyclerView.apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
-            adapter = eventAdapter
-        }
+        binding.recyclerView.layoutManager = LinearLayoutManager(this)
+        binding.recyclerView.adapter = adapter
     }
 
     private fun loadData() {
-        ApiClient.api.getEvents().enqueue(object : Callback<List<Event>> {
-            override fun onResponse(call: Call<List<Event>>, response: Response<List<Event>>) {
-                if (response.isSuccessful) {
-                    eventList.clear()
-                    eventList.addAll(response.body() ?: emptyList())
-                    eventAdapter.notifyDataSetChanged()
+        ApiClient.api.getEvents().enqueue(object : Callback<EventResponse> {
+            override fun onResponse(call: Call<EventResponse>, res: Response<EventResponse>) {
+                if (res.isSuccessful) {
+                    val body = res.body()
+                    if (body != null) {
+                        list.clear()
+                        list.addAll(body.data)   // AMBIL DARI JSON -> data:[]
+                        adapter.notifyDataSetChanged()
+                    }
                 }
             }
 
-            override fun onFailure(call: Call<List<Event>>, t: Throwable) {
-                Toast.makeText(this@MainActivity, "Gagal mengambil data", Toast.LENGTH_SHORT).show()
+            override fun onFailure(call: Call<EventResponse>, t: Throwable) {
+                Toast.makeText(this@MainActivity, "Gagal memuat data", Toast.LENGTH_SHORT).show()
             }
         })
     }
@@ -82,7 +90,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             override fun onFailure(call: Call<Void>, t: Throwable) {
-                Toast.makeText(this@MainActivity, "Gagal menghapus", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, "Gagal menghapus data", Toast.LENGTH_SHORT).show()
             }
         })
     }
