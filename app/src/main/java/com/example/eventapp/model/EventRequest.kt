@@ -9,4 +9,5 @@ data class EventRequest(
     val description: String,
     val capacity: Int,
     val status: String
+
 )

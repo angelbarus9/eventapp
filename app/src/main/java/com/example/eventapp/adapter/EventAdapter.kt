@@ -25,6 +25,7 @@ class EventAdapter(
         return ViewHolder(binding)
     }
 
+
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val event = list[position]
 

@@ -32,3 +32,4 @@ interface ApiService {
         @Query("date") date: String
     ): EventResponse
 }
+
